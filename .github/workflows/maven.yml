@@ -1,0 +1,33 @@
+# Started by hand (Actions -> maven -> Run workflow): publishes java/ of this branch to Maven
+# Central. For a version whose tag came before Maven Central was set up; Central refuses a
+# version it already has, so running it twice changes nothing.
+name: maven
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  maven:
+    runs-on: ubuntu-latest
+    environment: maven-central
+    defaults:
+      run:
+        working-directory: java
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          v=$(sed -n 's|.*VERSION = "\(.*\)".*|\1|p' src/main/java/uz/ucitem/UCItem.java)
+          grep -q "<version>$v</version>" pom.xml
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: GPG_PASSPHRASE
+      - run: mvn -B -P release deploy
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}

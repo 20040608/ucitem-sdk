@@ -3,7 +3,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>uz.ucitem</groupId>
+  <groupId>com.ucitem</groupId>
   <artifactId>ucitem</artifactId>
   <version>0.1.0</version>
   <packaging>jar</packaging>
@@ -17,9 +17,9 @@
     <developer><name>UCITEM</name><email>support@ucitem.com</email><url>https://ucitem.com</url></developer>
   </developers>
   <scm>
-    <connection>scm:git:https://github.com/20040608/ucitem-sdk.git</connection>
-    <developerConnection>scm:git:https://github.com/20040608/ucitem-sdk.git</developerConnection>
-    <url>https://github.com/20040608/ucitem-sdk</url>
+    <connection>scm:git:https://github.com/ucitem/sdk.git</connection>
+    <developerConnection>scm:git:https://github.com/ucitem/sdk.git</developerConnection>
+    <url>https://github.com/ucitem/sdk</url>
   </scm>
   <properties>
     <maven.compiler.release>11</maven.compiler.release>

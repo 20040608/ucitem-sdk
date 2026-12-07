@@ -9,7 +9,7 @@ library has no or one dependency, the same resources and errors, and verifies we
 | Node.js ≥ 18 | `npm install ucitem` | [node](https://ucitem.com/en/docs/node/) |
 | PHP ≥ 8.1 | `composer require ucitem/ucitem` | [php](https://ucitem.com/en/docs/php/) |
 | Go ≥ 1.21 | `go get ucitem.com/ucitem-go` | [go](https://ucitem.com/en/docs/go/) |
-| Java ≥ 11 / Kotlin | `uz.ucitem:ucitem:0.1.0` | [java](https://ucitem.com/en/docs/java/) |
+| Java ≥ 11 / Kotlin | `com.ucitem:ucitem:0.1.0` | [java](https://ucitem.com/en/docs/java/) |
 | .NET (netstandard2.0) | `dotnet add package Ucitem` | [dotnet](https://ucitem.com/en/docs/dotnet/) |
 
 The secret key stays on your server. Every library is checked by one shared contract suite

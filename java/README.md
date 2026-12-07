@@ -7,13 +7,13 @@ Maven:
 
 ```xml
 <dependency>
-  <groupId>uz.ucitem</groupId>
+  <groupId>com.ucitem</groupId>
   <artifactId>ucitem</artifactId>
   <version>0.1.0</version>
 </dependency>
 ```
 
-Gradle (Kotlin DSL): `implementation("uz.ucitem:ucitem:0.1.0")`.
+Gradle (Kotlin DSL): `implementation("com.ucitem:ucitem:0.1.0")`.
 
 ```java
 UCItem client = new UCItem(System.getenv("UCITEM_API_KEY"));
