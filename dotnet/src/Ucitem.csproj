@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Ucitem</RootNamespace>
+    <AssemblyName>Ucitem</AssemblyName>
+    <PackageId>Ucitem</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>UCITEM</Authors>
+    <Description>UCITEM API v1 client for .NET (netstandard2.0: .NET Framework 4.6.2+, .NET 6/8+). No dependencies.</Description>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://ucitem.com/uz/docs/dotnet/</PackageProjectUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>CS1591</NoWarn>
+    <Deterministic>true</Deterministic>
+    <IncludeSymbols>false</IncludeSymbols>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>
+    <PackageTags>ucitem;payments;uzbekistan;telegram;webhooks</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../README.md" Pack="true" PackagePath="" />
+    <!-- the sources ride along (src/), so anyone can compare the package with the repository -->
+    <None Include="*.cs" Pack="true" PackagePath="src/" />
+  </ItemGroup>
+</Project>

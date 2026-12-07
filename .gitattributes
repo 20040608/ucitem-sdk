@@ -1,0 +1,8 @@
+# Packagist installs this repository's root as the PHP package: only php/ and the root
+# files go into that download.
+/python export-ignore
+/node export-ignore
+/go export-ignore
+/java export-ignore
+/dotnet export-ignore
+/.github export-ignore

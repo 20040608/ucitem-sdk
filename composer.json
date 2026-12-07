@@ -1,0 +1,29 @@
+{
+    "name": "ucitem/ucitem",
+    "description": "PHP SDK for the UCITEM payments API",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://ucitem.com/uz/docs/php/",
+    "keywords": [
+        "ucitem",
+        "payments",
+        "uzbekistan",
+        "telegram",
+        "webhooks"
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ucitem\\": "php/src/"
+        }
+    },
+    "support": {
+        "email": "support@ucitem.com",
+        "security": "https://ucitem.com/.well-known/security.txt",
+        "docs": "https://ucitem.com/en/docs/php/"
+    }
+}

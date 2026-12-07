@@ -1,0 +1,103 @@
+# A tag vX.Y.Z publishes every library at X.Y.Z. Registries are set up once by the owner:
+# PyPI, npm and NuGet trust this workflow (no tokens); Maven Central needs the secrets below.
+name: release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: read
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: v
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -q "\"$v\"" python/src/ucitem/_version.py
+          grep -q "\"$v\"" node/src/version.ts
+          grep -q "'$v'" php/src/Version.php
+          grep -q "\"$v\"" go/version.go
+          grep -q "VERSION = \"$v\"" java/src/main/java/uz/ucitem/UCItem.java
+          grep -q "<Version>$v</Version>" dotnet/src/Ucitem.csproj
+          grep -q "<version>$v</version>" java/pom.xml
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+  pypi:
+    needs: versions
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build --wheel --sdist --out-dir dist python
+      - run: uv run --with pytest --with ./dist/*.whl --no-project -- pytest -q python/tests
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  npm:
+    needs: versions
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    defaults:
+      run:
+        working-directory: node
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm publish --access public
+
+  nuget:
+    needs: versions
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet pack dotnet/src/Ucitem.csproj -c Release -o out
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
+
+  maven:
+    needs: versions
+    runs-on: ubuntu-latest
+    environment: maven-central
+    defaults:
+      run:
+        working-directory: java
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: GPG_PASSPHRASE
+      - run: mvn -B -P release deploy
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
