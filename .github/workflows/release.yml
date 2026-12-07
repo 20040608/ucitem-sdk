@@ -1,5 +1,6 @@
 # A tag vX.Y.Z publishes every library at X.Y.Z. Registries are set up once by the owner:
-# PyPI, npm and NuGet trust this workflow (no tokens); Maven Central needs the secrets below.
+# PyPI, npm and NuGet trust this workflow (no tokens); npm versions wait for the owner's
+# approval (staged publishing); Maven Central needs the secrets below.
 name: release
 on:
   push:
@@ -58,7 +59,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
-      - run: npm publish --access public
+      # staged: npm keeps the upload until the owner approves it with his passkey on npmjs.com
+      - run: npm stage publish --access public
 
   nuget:
     needs: versions
