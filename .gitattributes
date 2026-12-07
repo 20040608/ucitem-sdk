@@ -6,3 +6,4 @@
 /java export-ignore
 /dotnet export-ignore
 /.github export-ignore
+/contract-tests export-ignore

@@ -1,6 +1,6 @@
 // Unit tests of the Node SDK with an injected fetch (no server). Run against the built dist.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { test } from "node:test";
 import { inspect } from "node:util";
@@ -9,7 +9,11 @@ import * as ucitem from "../dist/esm/index.js";
 
 const { UCItem, Webhook } = ucitem;
 const KEY = "sk_test_unit_0123456789abcdef";
-const VECTORS = JSON.parse(readFileSync(new URL("../../../contract-tests/webhook-vectors.json", import.meta.url), "utf8"));
+// The shared vectors: contract-tests/ at the top of this repository or of the public SDK one.
+const VECTORS_AT = ["../../contract-tests/", "../../../contract-tests/"]
+  .map((dir) => new URL(dir + "webhook-vectors.json", import.meta.url))
+  .find((url) => existsSync(url));
+const VECTORS = JSON.parse(readFileSync(VECTORS_AT, "utf8"));
 const LINES = [{ description: "Pro", quantity: 1, unit_amount: 5_000_000 }];
 
 function json(status, body, headers = {}) {

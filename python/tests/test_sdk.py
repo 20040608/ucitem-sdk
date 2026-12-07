@@ -17,8 +17,13 @@ import ucitem
 from ucitem import _core
 
 KEY = "sk_test_unit_0123456789abcdef"
+# The shared vectors: contract-tests/ at the top of this repository or of the public SDK one.
 VECTORS = json.loads(
-    (Path(__file__).resolve().parents[3] / "contract-tests" / "webhook-vectors.json").read_text()
+    next(
+        p / "contract-tests" / "webhook-vectors.json"
+        for p in Path(__file__).resolve().parents
+        if (p / "contract-tests" / "webhook-vectors.json").is_file()
+    ).read_text()
 )
 
 
